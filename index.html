@@ -27,14 +27,8 @@
       padding: 0 16px 48px;
       line-height: 1.5;
     }
-    .no-select {
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-    }
+    .no-select { user-select: none; -webkit-user-select: none; }
+    .container { max-width: 860px; margin: 0 auto; }
     .header-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -44,15 +38,8 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
       text-align: center;
     }
-    .header-card h1 {
-      margin: 0 0 10px;
-      font-size: 1.65rem;
-      color: var(--text);
-    }
-    .header-card p {
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
+    .header-card h1 { margin: 0 0 10px; font-size: 1.65rem; }
+    .header-card p { color: var(--muted); margin: 0 0 18px; }
     .info-badges {
       display: flex;
       flex-wrap: wrap;
@@ -69,17 +56,8 @@
       font-size: 0.9rem;
       font-weight: 600;
     }
-    .email-box {
-      max-width: 420px;
-      margin: 0 auto 18px;
-      text-align: left;
-    }
-    .email-box label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
+    .email-box { max-width: 420px; margin: 0 auto 18px; text-align: left; }
+    .email-box label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
     .email-box input {
       width: 100%;
       padding: 11px 14px;
@@ -87,11 +65,7 @@
       border-radius: 10px;
       font-size: 1rem;
     }
-    .err-text {
-      color: #b91c1c;
-      font-size: 0.9rem;
-      margin-top: 8px;
-    }
+    .err-text { color: #b91c1c; font-size: 0.9rem; margin-top: 8px; }
     .topbar {
       position: sticky;
       top: 0;
@@ -112,15 +86,16 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .status-pill {
+    .timer-box {
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       color: var(--primary);
       background: #eff6ff;
       padding: 6px 14px;
       border-radius: 8px;
       border: 1px solid #bfdbfe;
     }
+    .timer-box.warning { color: #b91c1c; background: #fee2e2; border-color: #fca5a5; }
     .q-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -129,19 +104,8 @@
       margin: 16px 0;
       box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
-    .q-meta {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .q-title {
-      font-weight: 600;
-      font-size: 1.02rem;
-      margin-bottom: 12px;
-    }
+    .q-meta { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .q-title { font-weight: 600; font-size: 1.02rem; margin-bottom: 12px; }
     .opt {
       display: flex;
       align-items: flex-start;
@@ -151,24 +115,12 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
     }
     .opt:hover { background: #f1f5f9; }
     .opt input[type="radio"] { margin-top: 4px; cursor: pointer; }
-    .opt.correct {
-      background: var(--correct-bg) !important;
-      border-color: var(--correct-border) !important;
-      font-weight: 600;
-    }
-    .opt.wrong {
-      background: var(--wrong-bg) !important;
-      border-color: var(--wrong-border) !important;
-    }
-    .feedback {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+    .opt.correct { background: var(--correct-bg) !important; border-color: var(--correct-border) !important; font-weight: 600; }
+    .opt.wrong { background: var(--wrong-bg) !important; border-color: var(--wrong-border) !important; }
+    .feedback { margin-top: 10px; font-size: 0.9rem; font-weight: 600; }
     .feedback.ok { color: #15803d; }
     .feedback.bad { color: #b91c1c; }
     .feedback.skip { color: #b45309; }
@@ -181,35 +133,20 @@
       border: 0;
       background: var(--primary);
       color: #fff;
-      transition: background 0.15s;
     }
     .btn:hover:not(:disabled) { background: var(--primary-hover); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-secondary {
-      background: #334155;
-      margin-top: 14px;
-    }
+    .btn-secondary { background: #334155; margin-top: 14px; }
     .result-card {
       background: var(--card-bg);
       border: 2px solid var(--primary);
       border-radius: 14px;
-      padding: 28px;
+      padding: 24px;
       margin: 24px 0;
       text-align: center;
     }
-    .result-stats {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 16px;
-    }
-    .stat {
-      padding: 12px 20px;
-      border-radius: 10px;
-      background: #f1f5f9;
-      min-width: 120px;
-    }
+    .result-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+    .stat { padding: 12px 20px; border-radius: 10px; background: #f1f5f9; min-width: 120px; }
     .stat strong { display: block; font-size: 1.4rem; }
     .hidden { display: none; }
     .actions { text-align: center; margin: 28px 0; }
@@ -222,13 +159,22 @@
       margin-bottom: 14px;
       font-size: 0.92rem;
     }
+    .teacher-panel {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 18px 0;
+      text-align: left;
+      font-size: 0.92rem;
+    }
   </style>
 </head>
 <body class="no-select">
   <div id="topbar" class="topbar hidden">
     <div class="topbar-inner">
       <div id="progress"><strong>Answered: 0 / 30</strong></div>
-      <div class="status-pill" id="statusPill">In Progress</div>
+      <div class="timer-box" id="timer">45:00</div>
     </div>
   </div>
 
@@ -239,7 +185,7 @@
       <div class="info-badges">
         <span class="badge">30 Multiple-Choice Questions</span>
         <span class="badge">Time Limit: 45 Minutes</span>
-        <span class="badge">Score &amp; Timer Hidden from Student</span>
+        <span class="badge">Instant Student Score &amp; Review + Sheet Log</span>
       </div>
       <div class="email-box">
         <label for="studentEmail">Student Email</label>
@@ -250,11 +196,11 @@
     </div>
 
     <div id="resultBox" class="result-card hidden"></div>
-    <div id="reviewBox" class="hidden"></div>
+    <div id="teacherPanel" class="teacher-panel hidden"></div>
 
     <div id="quizContainer" class="hidden">
-      <div class="warn-bar" id="monitorNotice">
-        Monitoring active: Copy, right-click, tab switches, and screenshot attempts are logged to the instructor.
+      <div class="warn-bar">
+        Monitoring active: Copy, right-click, tab switches, and screenshot attempts are logged to the teacher sheet.
       </div>
       <div id="quiz"></div>
       <div class="actions">
@@ -275,345 +221,39 @@
     let studentEmail = "";
     let copyAttempts = 0;
     let screenshotAlerts = 0;
+    let lastPayload = null;
 
     const QUESTIONS = [
-      // --- EVALUATING TEACHING PRACTICE (8 questions) ---
-      {
-        topic: "Evaluating Teaching Practice",
-        q: "1. According to the 'Three major Connotations' of Teaching Practice, which combination is explicitly listed?",
-        options: [
-          "Practicing and acquisition of teaching skills, whole range of experiences, and practical aspects of the course",
-          "Practicing and acquisition of teaching skills, classroom discipline strategies, and theoretical aspects of the course",
-          "Evaluation of student potential, whole range of experiences, and theoretical aspects of the course",
-          "Preparation of lesson plans, standardized testing methods, and practical aspects of the course"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Teaching Practice",
-        q: "2. Which of the following correctly lists Steps 2, 3, and 4 of Gagne's 9 Events of Instruction?",
-        options: [
-          "Informing the learner of the objective, Stimulating recall of prior knowledge, Presenting information",
-          "Gaining attention, Informing the learner of the objective, Providing learning guidance",
-          "Stimulating recall of prior knowledge, Presenting information, Eliciting performance",
-          "Informing the learner of the objective, Providing learning guidance, Assessing performance"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Teaching Practice",
-        q: "3. Which set of examples belongs specifically to Gagne's Step 1: 'Gain Student's Attention'?",
-        options: [
-          "One-minute headlines, Webquests, Believe it or not, Scavenger Hunt",
-          "Preview questions, Overt linkages, Concept maps, Graphic representations",
-          "Reflective journals, Logs, Two-column notes, Probing questions",
-          "Homework, Think-pair-share, Cooperative learning activities, Demonstration"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Teaching Practice",
-        q: "4. In Gagne's 9 Steps of Learning, which step involves 'scaffolding' through concept maps and overt linkages to connect prior learning to new knowledge?",
-        options: [
-          "Step 3: Connect Prior Learning to New Knowledge",
-          "Step 2: Inform Students of Goals",
-          "Step 4: Present the New Material Effectively",
-          "Step 5: Provide Learning Guidance"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Teaching Practice",
-        q: "5. Under Gagne's Step 5 ('Provide learning guidance'), which activity matches the 'Reflect' category?",
-        options: [
-          "Reflective journals, logs, and two-column notes",
-          "Collaborative learning activities and role play",
-          "Probing questions and comparing concepts",
-          "Graphic organizers and structured diagrams"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Teaching Practice",
-        q: "6. In the 'Parts of a Rubric' slide, what do the top row and left column of a rubric represent respectively?",
-        options: [
-          "Top row: Scale (levels of competency); Left column: Criteria",
-          "Top row: Criteria (content objectives); Left column: Scale",
-          "Top row: Assignment of value; Left column: Scale (levels of competency)",
-          "Top row: Criteria (process objectives); Left column: Assignment of value"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Teaching Practice",
-        q: "7. Which three techniques are named in 'Three Quick and Easy Classroom Assessment Techniques'?",
-        options: [
-          "Muddiest Point, One Sentence Summary, One Minute Paper",
-          "Muddiest Point, One Minute Headlines, Think-Pair-Share",
-          "One Minute Paper, Concept Mapping, Peer Coaching",
-          "One Sentence Summary, Scavenger Hunt, Preview Questions"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Teaching Practice",
-        q: "8. In Kilpatrick's Revised Evaluation Model, which level asks: 'Did they transfer their skills to the workplace or organization?'",
-        options: [
-          "Performance",
-          "Results",
-          "Learning",
-          "Motivation"
-        ],
-        answer: 0
-      },
-
-      // --- EVALUATING STUDENTS (7 questions) ---
-      {
-        topic: "Evaluating Students",
-        q: "9. Under the 'Paper-and-Pencil Strategy', how is 'The Select Response' specifically described?",
-        options: [
-          "Gathering formal evidence about student learning, specifically in memory, recall, and comprehension",
-          "A writing sample used to assess how well students analyze and synthesize information",
-          "An open-ended, hands-on activity requiring students to create, produce, or perform",
-          "A formal or informal meeting between teacher, student, and parent focused on learning"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Students",
-        q: "10. Which assessment strategy includes both 'The Performance Task' and 'The Exhibition/Demonstration'?",
-        options: [
-          "Performance Based Strategy",
-          "Observational Strategy",
-          "Personal Communication Strategy",
-          "Paper-and-Pencil Strategy"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Students",
-        q: "11. Under 'Personal Communication Strategy', how is 'The Conference' distinguished from 'The Interview'?",
-        options: [
-          "Conference is a formal/informal meeting focused on learning discussion; Interview is a conversation where all parties increase knowledge and understanding",
-          "Conference is a conversation where all parties increase knowledge; Interview is a formal meeting focused solely on grading",
-          "Conference is an oral assessment by speaking rather than writing; Interview is a written narrative of observed behaviour",
-          "Conference is a systematic recording of behaviour; Interview is a purposeful collection of student work samples"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Students",
-        q: "12. Which list contains all five 'Recording Devices/Tools' specified in Evaluating Students?",
-        options: [
-          "Anecdotal Record, Checklist, Rating Scale, Rubric, Learning Log",
-          "Anecdotal Record, Portfolio, Rating Scale, Rubric, Interview",
-          "Checklist, Rating Scale, Rubric, Exhibition, Learning Log",
-          "Portfolio, Checklist, Conference, Rubric, Anecdotal Record"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Students",
-        q: "13. Which recording tool is defined as 'a short narrative describing both a behaviour and the context in which the behaviour occurred'?",
-        options: [
-          "The Anecdotal Record",
-          "The Learning Log",
-          "The Rating Scale",
-          "The Checklist"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Students",
-        q: "14. According to the slides, how many points can 'The Rating Scale' typically range across?",
-        options: [
-          "As few as 3 points, or as many as 10 points",
-          "As few as 2 points, or as many as 5 points",
-          "As few as 4 points, or as many as 8 points",
-          "As few as 5 points, or as many as 12 points"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Evaluating Students",
-        q: "15. Which 'Non-Test Monitoring and Assessment' item involves students using a quick signal (e.g., holding up written answers) during review questions?",
-        options: [
-          "Slates or Hand Signals",
-          "Cartooning",
-          "Learning Centers",
-          "Panel"
-        ],
-        answer: 0
-      },
-
-      // --- TEACHING APPROACHES, METHODS, TECHNIQUES, AND STRATEGIES (8 questions) ---
-      {
-        topic: "Teaching Approaches, Methods & Techniques",
-        q: "16. In the hierarchical relationship between Approach, Method, and Technique, which statement is accurate?",
-        options: [
-          "Approach determines method, and in turn method determines technique",
-          "Method determines approach, and in turn approach determines technique",
-          "Technique determines method, and in turn method determines approach",
-          "Strategy determines technique, and in turn technique determines approach"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Teaching Approaches, Methods & Techniques",
-        q: "17. Which approach assumes that the learner is also an important resource who knows something and can share it, rather than the teacher being the only reliable source?",
-        options: [
-          "Learner-Centered Approach",
-          "Teacher-Centered Approach",
-          "Subject Matter-Centered Approach",
-          "Direct Teaching Approach"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Teaching Approaches, Methods & Techniques",
-        q: "18. Which approach connects what is taught to other lessons of the same subject or other subjects (interdisciplinary and multidisciplinary)?",
-        options: [
-          "Integrated Approach",
-          "Constructivist Approach",
-          "Interactive Approach",
-          "Collaborative Approach"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Teaching Approaches, Methods & Techniques",
-        q: "19. What is a defining feature of the 'Deductive Method' compared to the 'Inductive Method'?",
-        options: [
-          "It begins with an abstract rule or generalization and ends with specific examples",
-          "It begins with specific details and concrete examples and ends with an abstract rule",
-          "It is a method of discovery that trains the mind and gives new knowledge",
-          "It requires more time because learners formulate the generalization themselves"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Teaching Approaches, Methods & Techniques",
-        q: "20. Which advantage is specifically listed for the 'Direct Method'?",
-        options: [
-          "It is easier for teachers to create assessment tests of high validity and high reliability",
-          "It gives wide room to improvise and encourages high teacher creativity",
-          "It keeps students actively discovering generalizations from personal experience",
-          "It covers a wider scope of subject matter without prerequisite knowledge"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Teaching Approaches, Methods & Techniques",
-        q: "21. Among the '5 Common Teaching Styles', which style is described as 'Best for lab activities and peer feedback activities'?",
-        options: [
-          "Delegator, or group style",
-          "Facilitator, or activity style",
-          "Demonstrator, or coach style",
-          "Hybrid, or blended style"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Teaching Approaches, Methods & Techniques",
-        q: "22. According to the Learning Retention Pyramid shown in the slides, what are the average retention rates for 'Practice by Doing' and 'Teaching Others'?",
-        options: [
-          "Practice by Doing: 75%; Teaching Others: 90%",
-          "Practice by Doing: 50%; Teaching Others: 75%",
-          "Practice by Doing: 30%; Teaching Others: 90%",
-          "Practice by Doing: 75%; Teaching Others: 50%"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Teaching Approaches, Methods & Techniques",
-        q: "23. Which four systems are listed under 'Teaching Systems' (how to organize the class)?",
-        options: [
-          "Whole class, Group teaching, Team teaching, Multi-grade teaching",
-          "Whole class, Individualistic, Team teaching, Flipped classroom",
-          "Direct teaching, Group teaching, Cooperative teaching, Multi-grade teaching",
-          "Lecture system, Group teaching, Team teaching, Inquiry-based system"
-        ],
-        answer: 0
-      },
-
-      // --- AGE LEVELS OF STUDENTS (7 questions) ---
-      {
-        topic: "Age Levels of Students",
-        q: "24. In 'Stages of Child Development', which age range corresponds to 'Middle Childhood'?",
-        options: [
-          "6–12 Years",
-          "3–5 Years",
-          "13–17 Years",
-          "0–2 Years"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Age Levels of Students",
-        q: "25. Which physical characteristic and implication apply specifically to 6–8 year olds?",
-        options: [
-          "Can control large muscles better than small muscles → conduct activities encouraging large muscle use",
-          "Growth spurt beginning adolescence → avoid competition between boys and girls",
-          "Exhibit smaller range in size and maturity → set a good example for health and fitness",
-          "Moving all the time and can't sit still → provide group learning with same-sex members"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Age Levels of Students",
-        q: "26. According to the 'School activity guide for 6–8-year-olds', how much actual instruction time might remain in a 45-minute class (excluding start-up and clean-up)?",
-        options: [
-          "Only 30 minutes",
-          "Only 20 minutes",
-          "Only 15 minutes",
-          "Only 35 minutes"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Age Levels of Students",
-        q: "27. Which emotional characteristic and teaching implication are noted for 9–11 year olds?",
-        options: [
-          "Justice and equality become important; moody → don't compare youth to each other",
-          "Self-centered and seeking approval from adults → foster cooperation, not competition",
-          "See themselves as always on center stage → let teens assume responsibility",
-          "Concerned about body image → avoid comments that criticize physically"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Age Levels of Students",
-        q: "28. What recommended activity length is given in 'Practical Implications' for ages 5–7 and ages 8–10 respectively?",
-        options: [
-          "Ages 5–7: 5 to 10 minutes; Ages 8–10: 10 to 15 minutes",
-          "Ages 5–7: 10 to 15 minutes; Ages 8–10: 15 to 20 minutes",
-          "Ages 5–7: 5 to 7 minutes; Ages 8–10: 20 to 30 minutes",
-          "Ages 5–7: 10 to 20 minutes; Ages 8–10: 20 to 30 minutes"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Age Levels of Students",
-        q: "29. Which physical development note is listed for 12–14 year olds?",
-        options: [
-          "Boys usually reach maximum height by 16, girls by 14",
-          "Boys usually reach maximum height by 14, girls by 16",
-          "Boys and girls usually reach maximum height by 18",
-          "Girls and boys exhibit a smaller range in size and maturity"
-        ],
-        answer: 0
-      },
-      {
-        topic: "Age Levels of Students",
-        q: "30. In 'Teaching Adults' compared to 'Teaching Children', which statement is correct according to the slides?",
-        options: [
-          "Adults can handle abstract rules/concepts and deal with language that is not embedded (isolated)",
-          "Adults require all five senses stimulated and physical activities in every lesson",
-          "Adults are centered on the here and now and have little notion of correctness",
-          "Adults have shorter attention spans than children for material not intrinsically interesting"
-        ],
-        answer: 0
-      }
+      { topic: "Evaluating Teaching Practice", q: "1. According to the 'Three major Connotations' of Teaching Practice, which combination is explicitly listed?", options: ["Practicing and acquisition of teaching skills, whole range of experiences, and practical aspects of the course", "Practicing and acquisition of teaching skills, classroom discipline strategies, and theoretical aspects of the course", "Evaluation of student potential, whole range of experiences, and theoretical aspects of the course", "Preparation of lesson plans, standardized testing methods, and practical aspects of the course"], answer: 0 },
+      { topic: "Evaluating Teaching Practice", q: "2. Which of the following correctly lists Steps 2, 3, and 4 of Gagne's 9 Events of Instruction?", options: ["Informing the learner of the objective, Stimulating recall of prior knowledge, Presenting information", "Gaining attention, Informing the learner of the objective, Providing learning guidance", "Stimulating recall of prior knowledge, Presenting information, Eliciting performance", "Informing the learner of the objective, Providing learning guidance, Assessing performance"], answer: 0 },
+      { topic: "Evaluating Teaching Practice", q: "3. Which set of examples belongs specifically to Gagne's Step 1: 'Gain Student's Attention'?", options: ["One-minute headlines, Webquests, Believe it or not, Scavenger Hunt", "Preview questions, Overt linkages, Concept maps, Graphic representations", "Reflective journals, Logs, Two-column notes, Probing questions", "Homework, Think-pair-share, Cooperative learning activities, Demonstration"], answer: 0 },
+      { topic: "Evaluating Teaching Practice", q: "4. In Gagne's 9 Steps of Learning, which step involves 'scaffolding' through concept maps and overt linkages to connect prior learning to new knowledge?", options: ["Step 3: Connect Prior Learning to New Knowledge", "Step 2: Inform Students of Goals", "Step 4: Present the New Material Effectively", "Step 5: Provide Learning Guidance"], answer: 0 },
+      { topic: "Evaluating Teaching Practice", q: "5. Under Gagne's Step 5 ('Provide learning guidance'), which activity matches the 'Reflect' category?", options: ["Reflective journals, logs, and two-column notes", "Collaborative learning activities and role play", "Probing questions and comparing concepts", "Graphic organizers and structured diagrams"], answer: 0 },
+      { topic: "Evaluating Teaching Practice", q: "6. In the 'Parts of a Rubric' slide, what do the top row and left column of a rubric represent respectively?", options: ["Top row: Scale (levels of competency); Left column: Criteria", "Top row: Criteria (content objectives); Left column: Scale", "Top row: Assignment of value; Left column: Scale (levels of competency)", "Top row: Criteria (process objectives); Left column: Assignment of value"], answer: 0 },
+      { topic: "Evaluating Teaching Practice", q: "7. Which three techniques are named in 'Three Quick and Easy Classroom Assessment Techniques'?", options: ["Muddiest Point, One Sentence Summary, One Minute Paper", "Muddiest Point, One Minute Headlines, Think-Pair-Share", "One Minute Paper, Concept Mapping, Peer Coaching", "One Sentence Summary, Scavenger Hunt, Preview Questions"], answer: 0 },
+      { topic: "Evaluating Teaching Practice", q: "8. In Kilpatrick's Revised Evaluation Model, which level asks: 'Did they transfer their skills to the workplace or organization?'", options: ["Performance", "Results", "Learning", "Motivation"], answer: 0 },
+      { topic: "Evaluating Students", q: "9. Under the 'Paper-and-Pencil Strategy', how is 'The Select Response' specifically described?", options: ["Gathering formal evidence about student learning, specifically in memory, recall, and comprehension", "A writing sample used to assess how well students analyze and synthesize information", "An open-ended, hands-on activity requiring students to create, produce, or perform", "A formal or informal meeting between teacher, student, and parent focused on learning"], answer: 0 },
+      { topic: "Evaluating Students", q: "10. Which assessment strategy includes both 'The Performance Task' and 'The Exhibition/Demonstration'?", options: ["Performance Based Strategy", "Observational Strategy", "Personal Communication Strategy", "Paper-and-Pencil Strategy"], answer: 0 },
+      { topic: "Evaluating Students", q: "11. Under 'Personal Communication Strategy', how is 'The Conference' distinguished from 'The Interview'?", options: ["Conference is a formal/informal meeting focused on learning discussion; Interview is a conversation where all parties increase knowledge and understanding", "Conference is a conversation where all parties increase knowledge; Interview is a formal meeting focused solely on grading", "Conference is an oral assessment by speaking rather than writing; Interview is a written narrative of observed behaviour", "Conference is a systematic recording of behaviour; Interview is a purposeful collection of student work samples"], answer: 0 },
+      { topic: "Evaluating Students", q: "12. Which list contains all five 'Recording Devices/Tools' specified in Evaluating Students?", options: ["Anecdotal Record, Checklist, Rating Scale, Rubric, Learning Log", "Anecdotal Record, Portfolio, Rating Scale, Rubric, Interview", "Checklist, Rating Scale, Rubric, Exhibition, Learning Log", "Portfolio, Checklist, Conference, Rubric, Anecdotal Record"], answer: 0 },
+      { topic: "Evaluating Students", q: "13. Which recording tool is defined as 'a short narrative describing both a behaviour and the context in which the behaviour occurred'?", options: ["The Anecdotal Record", "The Learning Log", "The Rating Scale", "The Checklist"], answer: 0 },
+      { topic: "Evaluating Students", q: "14. According to the slides, how many points can 'The Rating Scale' typically range across?", options: ["As few as 3 points, or as many as 10 points", "As few as 2 points, or as many as 5 points", "As few as 4 points, or as many as 8 points", "As few as 5 points, or as many as 12 points"], answer: 0 },
+      { topic: "Evaluating Students", q: "15. Which 'Non-Test Monitoring and Assessment' item involves students using a quick signal (e.g., holding up written answers) during review questions?", options: ["Slates or Hand Signals", "Cartooning", "Learning Centers", "Panel"], answer: 0 },
+      { topic: "Teaching Approaches, Methods & Techniques", q: "16. In the hierarchical relationship between Approach, Method, and Technique, which statement is accurate?", options: ["Approach determines method, and in turn method determines technique", "Method determines approach, and in turn approach determines technique", "Technique determines method, and in turn method determines approach", "Strategy determines technique, and in turn technique determines approach"], answer: 0 },
+      { topic: "Teaching Approaches, Methods & Techniques", q: "17. Which approach assumes that the learner is also an important resource who knows something and can share it, rather than the teacher being the only reliable source?", options: ["Learner-Centered Approach", "Teacher-Centered Approach", "Subject Matter-Centered Approach", "Direct Teaching Approach"], answer: 0 },
+      { topic: "Teaching Approaches, Methods & Techniques", q: "18. Which approach connects what is taught to other lessons of the same subject or other subjects (interdisciplinary and multidisciplinary)?", options: ["Integrated Approach", "Constructivist Approach", "Interactive Approach", "Collaborative Approach"], answer: 0 },
+      { topic: "Teaching Approaches, Methods & Techniques", q: "19. What is a defining feature of the 'Deductive Method' compared to the 'Inductive Method'?", options: ["It begins with an abstract rule or generalization and ends with specific examples", "It begins with specific details and concrete examples and ends with an abstract rule", "It is a method of discovery that trains the mind and gives new knowledge", "It requires more time because learners formulate the generalization themselves"], answer: 0 },
+      { topic: "Teaching Approaches, Methods & Techniques", q: "20. Which advantage is specifically listed for the 'Direct Method'?", options: ["It is easier for teachers to create assessment tests of high validity and high reliability", "It gives wide room to improvise and encourages high teacher creativity", "It keeps students actively discovering generalizations from personal experience", "It covers a wider scope of subject matter without prerequisite knowledge"], answer: 0 },
+      { topic: "Teaching Approaches, Methods & Techniques", q: "21. Among the '5 Common Teaching Styles', which style is described as 'Best for lab activities and peer feedback activities'?", options: ["Delegator, or group style", "Facilitator, or activity style", "Demonstrator, or coach style", "Hybrid, or blended style"], answer: 0 },
+      { topic: "Teaching Approaches, Methods & Techniques", q: "22. According to the Learning Retention Pyramid shown in the slides, what are the average retention rates for 'Practice by Doing' and 'Teaching Others'?", options: ["Practice by Doing: 75%; Teaching Others: 90%", "Practice by Doing: 50%; Teaching Others: 75%", "Practice by Doing: 30%; Teaching Others: 90%", "Practice by Doing: 75%; Teaching Others: 50%"], answer: 0 },
+      { topic: "Teaching Approaches, Methods & Techniques", q: "23. Which four systems are listed under 'Teaching Systems' (how to organize the class)?", options: ["Whole class, Group teaching, Team teaching, Multi-grade teaching", "Whole class, Individualistic, Team teaching, Flipped classroom", "Direct teaching, Group teaching, Cooperative teaching, Multi-grade teaching", "Lecture system, Group teaching, Team teaching, Inquiry-based system"], answer: 0 },
+      { topic: "Age Levels of Students", q: "24. In 'Stages of Child Development', which age range corresponds to 'Middle Childhood'?", options: ["6–12 Years", "3–5 Years", "13–17 Years", "0–2 Years"], answer: 0 },
+      { topic: "Age Levels of Students", q: "25. Which physical characteristic and implication apply specifically to 6–8 year olds?", options: ["Can control large muscles better than small muscles → conduct activities encouraging large muscle use", "Growth spurt beginning adolescence → avoid competition between boys and girls", "Exhibit smaller range in size and maturity → set a good example for health and fitness", "Moving all the time and can't sit still → provide group learning with same-sex members"], answer: 0 },
+      { topic: "Age Levels of Students", q: "26. According to the 'School activity guide for 6–8-year-olds', how much actual instruction time might remain in a 45-minute class (excluding start-up and clean-up)?", options: ["Only 30 minutes", "Only 20 minutes", "Only 15 minutes", "Only 35 minutes"], answer: 0 },
+      { topic: "Age Levels of Students", q: "27. Which emotional characteristic and teaching implication are noted for 9–11 year olds?", options: ["Justice and equality become important; moody → don't compare youth to each other", "Self-centered and seeking approval from adults → foster cooperation, not competition", "See themselves as always on center stage → let teens assume responsibility", "Concerned about body image → avoid comments that criticize physically"], answer: 0 },
+      { topic: "Age Levels of Students", q: "28. What recommended activity length is given in 'Practical Implications' for ages 5–7 and ages 8–10 respectively?", options: ["Ages 5–7: 5 to 10 minutes; Ages 8–10: 10 to 15 minutes", "Ages 5–7: 10 to 15 minutes; Ages 8–10: 15 to 20 minutes", "Ages 5–7: 5 to 7 minutes; Ages 8–10: 20 to 30 minutes", "Ages 5–7: 10 to 20 minutes; Ages 8–10: 20 to 30 minutes"], answer: 0 },
+      { topic: "Age Levels of Students", q: "29. Which physical development note is listed for 12–14 year olds?", options: ["Boys usually reach maximum height by 16, girls by 14", "Boys usually reach maximum height by 14, girls by 16", "Boys and girls usually reach maximum height by 18", "Girls and boys exhibit a smaller range in size and maturity"], answer: 0 },
+      { topic: "Age Levels of Students", q: "30. In 'Teaching Adults' compared to 'Teaching Children', which statement is correct according to the slides?", options: ["Adults can handle abstract rules/concepts and deal with language that is not embedded (isolated)", "Adults require all five senses stimulated and physical activities in every lesson", "Adults are centered on the here and now and have little notion of correctness", "Adults have shorter attention spans than children for material not intrinsically interesting"], answer: 0 }
     ];
 
     function shuffleArray(arr) {
@@ -626,7 +266,6 @@
     }
 
     let quizData = [];
-    let lastReviewData = null;
 
     function logViolation(type) {
       if (submitted || !studentEmail) return;
@@ -636,10 +275,7 @@
 
     ["copy", "cut", "contextmenu"].forEach((evt) => {
       document.addEventListener(evt, (e) => {
-        if (!submitted && studentEmail) {
-          e.preventDefault();
-          logViolation("copy");
-        }
+        if (!submitted && studentEmail) { e.preventDefault(); logViolation("copy"); }
       });
     });
 
@@ -654,9 +290,7 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && !submitted && studentEmail) {
-        logViolation("blur/screenshot");
-      }
+      if (document.hidden && !submitted && studentEmail) logViolation("blur/screenshot");
     });
 
     function prepareQuiz() {
@@ -684,6 +318,7 @@
               <span><strong>${String.fromCharCode(65 + oi)})</strong> ${opt}</span>
             </label>
           `).join("")}
+          <div class="feedback" id="fb-${qi}"></div>
         </div>
       `).join("");
     }
@@ -714,12 +349,19 @@
       renderQuiz();
       updateProgress();
 
+      const timerEl = document.getElementById("timer");
       intervalId = setInterval(() => {
         remaining--;
         if (remaining <= 0) {
           remaining = 0;
+          timerEl.textContent = "00:00";
           finishQuiz(true);
+          return;
         }
+        const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+        const s = String(remaining % 60).padStart(2, "0");
+        timerEl.textContent = `${m}:${s}`;
+        if (remaining <= 300) timerEl.classList.add("warning");
       }, 1000);
     }
 
@@ -734,26 +376,41 @@
       submitted = true;
       clearInterval(intervalId);
       document.getElementById("finishBtn").disabled = true;
-      document.getElementById("statusPill").textContent = "Submitting...";
 
       let correct = 0;
       let wrong = 0;
       let unanswered = 0;
 
-      const details = quizData.map((item, qi) => {
+      quizData.forEach((item, qi) => {
         const chosen = document.querySelector(`input[name="q${qi}"]:checked`);
         const chosenVal = chosen ? Number(chosen.value) : -1;
-        if (chosenVal === -1) unanswered++;
-        else if (chosenVal === item.answer) correct++;
-        else wrong++;
-        return { item, chosenVal };
+        const fb = document.getElementById(`fb-${qi}`);
+
+        if (chosenVal === -1) {
+          unanswered++;
+          fb.textContent = `Not answered. Correct answer: ${String.fromCharCode(65 + item.answer)}`;
+          fb.className = "feedback skip";
+        } else if (chosenVal === item.answer) {
+          correct++;
+          fb.textContent = "Correct!";
+          fb.className = "feedback ok";
+        } else {
+          wrong++;
+          fb.textContent = `Incorrect. Correct answer: ${String.fromCharCode(65 + item.answer)}`;
+          fb.className = "feedback bad";
+        }
+
+        item.options.forEach((_, oi) => {
+          const lbl = document.getElementById(`lbl-${qi}-${oi}`);
+          if (oi === item.answer) lbl.classList.add("correct");
+          if (chosenVal === oi && oi !== item.answer) lbl.classList.add("wrong");
+        });
       });
 
       document.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
-      lastReviewData = { details, correct, wrong, unanswered, autoSubmitted };
 
       const elapsedSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
-      const payload = {
+      lastPayload = {
         email: studentEmail,
         score: correct,
         total: quizData.length,
@@ -769,60 +426,44 @@
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(lastPayload)
         });
       } catch (_) {}
 
-      document.getElementById("quizContainer").classList.add("hidden");
-      document.getElementById("statusPill").textContent = "Submitted";
+      const percent = Math.round((correct / quizData.length) * 100);
+      const statusText = autoSubmitted ? "Time is up! Submitted automatically." : "Quiz finished!";
 
       const resultBox = document.getElementById("resultBox");
       resultBox.classList.remove("hidden");
       resultBox.innerHTML = `
-        <h2 style="margin:0 0 8px;">${autoSubmitted ? "Time is up — Submitted automatically." : "Submission received."}</h2>
-        <p style="color:#475569;margin:0 0 12px;">Your responses have been recorded for <strong>${studentEmail}</strong>. Scores and time are hidden from students.</p>
-        <button class="btn btn-secondary" onclick="unlockTeacherReview()">Teacher Review (PIN)</button>
+        <h2 style="margin:0 0 6px;">${statusText}</h2>
+        <div style="font-size:1.1rem;color:#475569;">Student: <strong>${studentEmail}</strong> | Final Score: <strong>${correct} / ${quizData.length} (${percent}%)</strong></div>
+        <div class="result-stats">
+          <div class="stat"><strong style="color:#15803d;">${correct}</strong>Correct</div>
+          <div class="stat"><strong style="color:#b91c1c;">${wrong}</strong>Wrong</div>
+          <div class="stat"><strong style="color:#b45309;">${unanswered}</strong>Unanswered</div>
+        </div>
+        <button class="btn btn-secondary" onclick="showTeacherSummary()">Teacher Log Summary (PIN)</button>
       `;
+      resultBox.scrollIntoView({ behavior: "smooth" });
     }
 
-    function unlockTeacherReview() {
+    function showTeacherSummary() {
       const pin = prompt("Enter Teacher PIN:");
-      if (pin !== TEACHER_PIN || !lastReviewData) {
+      if (pin !== TEACHER_PIN || !lastPayload) {
         alert("Invalid PIN.");
         return;
       }
-      const { details, correct, wrong, unanswered } = lastReviewData;
-      const percent = Math.round((correct / quizData.length) * 100);
-      const elapsedSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
-
-      const resultBox = document.getElementById("resultBox");
-      resultBox.innerHTML += `
-        <div class="result-stats">
-          <div class="stat"><strong>${correct} / ${quizData.length} (${percent}%)</strong>Score</div>
-          <div class="stat"><strong>${formatTime(elapsedSec)}</strong>Time Taken</div>
-          <div class="stat"><strong>${copyAttempts}</strong>Copy Attempts</div>
-          <div class="stat"><strong>${screenshotAlerts}</strong>Tab/Screen Alerts</div>
-        </div>
-        <p style="margin:12px 0 0;font-size:0.9rem;color:#475569;">Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered}</p>
+      const panel = document.getElementById("teacherPanel");
+      panel.classList.remove("hidden");
+      panel.innerHTML = `
+        <strong>Teacher Attempt Log (also saved to Google Sheet)</strong><br/>
+        Email: ${lastPayload.email}<br/>
+        Score: ${lastPayload.score} / ${lastPayload.total}<br/>
+        Time Taken: ${lastPayload.timeTaken}<br/>
+        Copy Attempts: ${lastPayload.copyAttempts} | Tab/Screen Alerts: ${lastPayload.screenshotAlerts}<br/>
+        Submitted At: ${lastPayload.submittedAt}
       `;
-
-      const reviewBox = document.getElementById("reviewBox");
-      reviewBox.classList.remove("hidden");
-      reviewBox.innerHTML = details.map(({ item, chosenVal }, qi) => `
-        <div class="q-card">
-          <div class="q-meta">${item.topic}</div>
-          <div class="q-title">${item.q}</div>
-          ${item.options.map((opt, oi) => {
-            let cls = "opt";
-            if (oi === item.answer) cls += " correct";
-            if (chosenVal === oi && oi !== item.answer) cls += " wrong";
-            return `<div class="${cls}"><strong>${String.fromCharCode(65 + oi)})</strong> ${opt}</div>`;
-          }).join("")}
-          <div class="feedback ${chosenVal === -1 ? "skip" : (chosenVal === item.answer ? "ok" : "bad")}">
-            ${chosenVal === -1 ? `Not answered. Correct: ${String.fromCharCode(65 + item.answer)}` : (chosenVal === item.answer ? "Correct" : `Wrong. Correct: ${String.fromCharCode(65 + item.answer)}`)}
-          </div>
-        </div>
-      `).join("");
     }
   </script>
 </body>
