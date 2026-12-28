@@ -179,8 +179,8 @@
         <span class="badge">Instant Student Score &amp; Review + Sheet Log</span>
       </div>
       <div class="email-box">
-        <label for="studentId">Horizon Campus Student ID Number</label>
-        <input type="text" id="studentId" placeholder="e.g. HC-2026-001" required />
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter your name" required />
         <div class="err-text" id="startError"></div>
       </div>
       <button class="btn" onclick="startQuiz()">Start Quiz</button>
@@ -206,7 +206,7 @@
     let submitted = false;
     let intervalId = null;
     let startTime = 0;
-    let studentId = "";
+    let studentName = "";
     let copyAttempts = 0;
     let screenshotAlerts = 0;
     let lastPayload = null;
@@ -256,19 +256,19 @@
     let quizData = [];
 
     function logViolation(type) {
-      if (submitted || !studentId) return;
+      if (submitted || !studentName) return;
       if (type === "copy") copyAttempts++;
       if (type === "blur/screenshot") screenshotAlerts++;
     }
 
     ["copy", "cut", "contextmenu"].forEach((evt) => {
       document.addEventListener(evt, (e) => {
-        if (!submitted && studentId) { e.preventDefault(); logViolation("copy"); }
+        if (!submitted && studentName) { e.preventDefault(); logViolation("copy"); }
       });
     });
 
     document.addEventListener("keydown", (e) => {
-      if (!submitted && studentId) {
+      if (!submitted && studentName) {
         if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p"].includes(e.key.toLowerCase())) {
           e.preventDefault();
           logViolation("copy");
@@ -278,7 +278,7 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && !submitted && studentId) logViolation("blur/screenshot");
+      if (document.hidden && !submitted && studentName) logViolation("blur/screenshot");
     });
 
     function prepareQuiz() {
@@ -320,14 +320,14 @@
     }
 
     function startQuiz() {
-      const idInput = document.getElementById("studentId").value.trim();
+      const nameInput = document.getElementById("studentName").value.trim();
       const errEl = document.getElementById("startError");
-      if (idInput.length < 3) {
-        errEl.textContent = "Please enter your Horizon Campus Student ID number.";
+      if (!nameInput) {
+        errEl.textContent = "Please enter your name.";
         return;
       }
       errEl.textContent = "";
-      studentId = idInput;
+      studentName = nameInput;
       startTime = Date.now();
 
       document.getElementById("startScreen").classList.add("hidden");
@@ -399,8 +399,8 @@
 
       const elapsedSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
       lastPayload = {
-        email: studentId,
-        studentId,
+        email: studentName,
+        studentName,
         score: correct,
         total: quizData.length,
         timeTaken: formatTime(elapsedSec),
@@ -426,7 +426,7 @@
       resultBox.classList.remove("hidden");
       resultBox.innerHTML = `
         <h2 style="margin:0 0 6px;">${statusText}</h2>
-        <div style="font-size:1.1rem;color:#475569;">Student ID: <strong>${studentId}</strong> | Final Score: <strong>${correct} / ${quizData.length} (${percent}%)</strong></div>
+        <div style="font-size:1.1rem;color:#475569;">Student: <strong>${studentName}</strong> | Final Score: <strong>${correct} / ${quizData.length} (${percent}%)</strong></div>
         <div class="result-stats">
           <div class="stat"><strong style="color:#15803d;">${correct}</strong>Correct</div>
           <div class="stat"><strong style="color:#b91c1c;">${wrong}</strong>Wrong</div>
@@ -447,7 +447,7 @@
       panel.classList.remove("hidden");
       panel.innerHTML = `
         <strong>Teacher Attempt Log (also saved to Google Sheet)</strong><br/>
-        Student ID: ${lastPayload.studentId}<br/>
+        Student: ${lastPayload.studentName}<br/>
         Score: ${lastPayload.score} / ${lastPayload.total}<br/>
         Time Taken: ${lastPayload.timeTaken}<br/>
         Copy Attempts: ${lastPayload.copyAttempts} | Tab/Screen Alerts: ${lastPayload.screenshotAlerts}<br/>
