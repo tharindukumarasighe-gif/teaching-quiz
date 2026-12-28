@@ -150,15 +150,6 @@
     .stat strong { display: block; font-size: 1.4rem; }
     .hidden { display: none; }
     .actions { text-align: center; margin: 28px 0; }
-    .warn-bar {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-    }
     .teacher-panel {
       background: #0f172a;
       color: #f8fafc;
@@ -188,8 +179,8 @@
         <span class="badge">Instant Student Score &amp; Review + Sheet Log</span>
       </div>
       <div class="email-box">
-        <label for="studentEmail">Student Email</label>
-        <input type="email" id="studentEmail" placeholder="name@example.com" required />
+        <label for="studentId">Horizon Campus Student ID Number</label>
+        <input type="text" id="studentId" placeholder="e.g. HC-2026-001" required />
         <div class="err-text" id="startError"></div>
       </div>
       <button class="btn" onclick="startQuiz()">Start Quiz</button>
@@ -199,9 +190,6 @@
     <div id="teacherPanel" class="teacher-panel hidden"></div>
 
     <div id="quizContainer" class="hidden">
-      <div class="warn-bar">
-        Monitoring active: Copy, right-click, tab switches, and screenshot attempts are logged to the teacher sheet.
-      </div>
       <div id="quiz"></div>
       <div class="actions">
         <button id="finishBtn" class="btn" onclick="finishQuiz(false)">Finish &amp; Submit</button>
@@ -218,7 +206,7 @@
     let submitted = false;
     let intervalId = null;
     let startTime = 0;
-    let studentEmail = "";
+    let studentId = "";
     let copyAttempts = 0;
     let screenshotAlerts = 0;
     let lastPayload = null;
@@ -268,19 +256,19 @@
     let quizData = [];
 
     function logViolation(type) {
-      if (submitted || !studentEmail) return;
+      if (submitted || !studentId) return;
       if (type === "copy") copyAttempts++;
       if (type === "blur/screenshot") screenshotAlerts++;
     }
 
     ["copy", "cut", "contextmenu"].forEach((evt) => {
       document.addEventListener(evt, (e) => {
-        if (!submitted && studentEmail) { e.preventDefault(); logViolation("copy"); }
+        if (!submitted && studentId) { e.preventDefault(); logViolation("copy"); }
       });
     });
 
     document.addEventListener("keydown", (e) => {
-      if (!submitted && studentEmail) {
+      if (!submitted && studentId) {
         if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p"].includes(e.key.toLowerCase())) {
           e.preventDefault();
           logViolation("copy");
@@ -290,7 +278,7 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && !submitted && studentEmail) logViolation("blur/screenshot");
+      if (document.hidden && !submitted && studentId) logViolation("blur/screenshot");
     });
 
     function prepareQuiz() {
@@ -332,14 +320,14 @@
     }
 
     function startQuiz() {
-      const emailInput = document.getElementById("studentEmail").value.trim();
+      const idInput = document.getElementById("studentId").value.trim();
       const errEl = document.getElementById("startError");
-      if (!emailInput || !emailInput.includes("@")) {
-        errEl.textContent = "Please enter a valid email address.";
+      if (idInput.length < 3) {
+        errEl.textContent = "Please enter your Horizon Campus Student ID number.";
         return;
       }
       errEl.textContent = "";
-      studentEmail = emailInput;
+      studentId = idInput;
       startTime = Date.now();
 
       document.getElementById("startScreen").classList.add("hidden");
@@ -411,7 +399,8 @@
 
       const elapsedSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
       lastPayload = {
-        email: studentEmail,
+        email: studentId,
+        studentId,
         score: correct,
         total: quizData.length,
         timeTaken: formatTime(elapsedSec),
@@ -437,7 +426,7 @@
       resultBox.classList.remove("hidden");
       resultBox.innerHTML = `
         <h2 style="margin:0 0 6px;">${statusText}</h2>
-        <div style="font-size:1.1rem;color:#475569;">Student: <strong>${studentEmail}</strong> | Final Score: <strong>${correct} / ${quizData.length} (${percent}%)</strong></div>
+        <div style="font-size:1.1rem;color:#475569;">Student ID: <strong>${studentId}</strong> | Final Score: <strong>${correct} / ${quizData.length} (${percent}%)</strong></div>
         <div class="result-stats">
           <div class="stat"><strong style="color:#15803d;">${correct}</strong>Correct</div>
           <div class="stat"><strong style="color:#b91c1c;">${wrong}</strong>Wrong</div>
@@ -458,7 +447,7 @@
       panel.classList.remove("hidden");
       panel.innerHTML = `
         <strong>Teacher Attempt Log (also saved to Google Sheet)</strong><br/>
-        Email: ${lastPayload.email}<br/>
+        Student ID: ${lastPayload.studentId}<br/>
         Score: ${lastPayload.score} / ${lastPayload.total}<br/>
         Time Taken: ${lastPayload.timeTaken}<br/>
         Copy Attempts: ${lastPayload.copyAttempts} | Tab/Screen Alerts: ${lastPayload.screenshotAlerts}<br/>
